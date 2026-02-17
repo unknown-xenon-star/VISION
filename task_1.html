@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision Technical Society - MANIT Bhopal</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f1728;
+      --panel-soft: #14203a;
+      --text: #edf3ff;
+      --muted: #adc0df;
+      --accent: #28d7ff;
+      --accent-2: #43ffb3;
+      --maxw: 1120px;
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(67, 255, 179, 0.16), transparent 34%),
+        radial-gradient(circle at 80% 10%, rgba(40, 215, 255, 0.22), transparent 30%),
+        linear-gradient(160deg, #04060e 0%, #0a1220 45%, #060a14 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: min(92%, var(--maxw));
+      margin: 0 auto;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      background: rgba(7, 11, 20, 0.75);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-size: 1.02rem;
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease;
+    }
+
+    .logo:hover {
+      transform: perspective(560px) rotateY(-12deg) translateZ(4px);
+    }
+
+    .logo img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .hero {
+      padding: 5.8rem 0 4.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4.8vw, 4rem);
+      line-height: 1.06;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 1rem;
+      max-width: 18ch;
+      animation: riseIn 0.9s ease forwards;
+    }
+
+    .hero-text p {
+      font-size: clamp(1rem, 2.3vw, 1.2rem);
+      color: var(--muted);
+      max-width: 48ch;
+      margin-bottom: 1.8rem;
+      animation: riseIn 1.2s ease forwards;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: #021423;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      font-weight: 800;
+      padding: 0.86rem 1.45rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 10px 24px rgba(40, 215, 255, 0.25);
+      transform-style: preserve-3d;
+      animation: riseIn 1.4s ease forwards;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) perspective(500px) rotateX(12deg);
+      box-shadow: 0 14px 34px rgba(67, 255, 179, 0.3);
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(20, 32, 58, 0.9), rgba(10, 16, 30, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transform-style: preserve-3d;
+      transform: perspective(950px) rotateY(-12deg) rotateX(6deg);
+      transition: transform 0.45s ease;
+      animation: floatCard 5s ease-in-out infinite;
+    }
+
+    .hero-card:hover {
+      transform: perspective(950px) rotateY(-4deg) rotateX(2deg) translateY(-4px);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      min-height: 320px;
+      filter: saturate(1.12) contrast(1.04);
+    }
+
+    .about {
+      padding: 2rem 0 4.8rem;
+    }
+
+    .about-panel {
+      background: linear-gradient(145deg, rgba(15, 23, 40, 0.88), rgba(12, 18, 32, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: clamp(1.2rem, 3vw, 2rem);
+      box-shadow: var(--shadow);
+    }
+
+    .about h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+
+    .about p {
+      color: var(--muted);
+      max-width: 78ch;
+      font-size: 1.02rem;
+    }
+
+    footer {
+      background: #040913;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2.2rem 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .footer-title {
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      color: var(--text);
+    }
+
+    .footer-text,
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .copyright {
+      margin-top: 1.4rem;
+      font-size: 0.85rem;
+      color: #7f94b9;
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatCard {
+      0%,
+      100% {
+        transform: perspective(950px) rotateY(-12deg) rotateX(6deg) translateY(0);
+      }
+      50% {
+        transform: perspective(950px) rotateY(-9deg) rotateX(7deg) translateY(-8px);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        max-width: 550px;
+        margin-inline: auto;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav-inner {
+        min-height: auto;
+        padding: 0.9rem 0;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 0.85rem;
+      }
+
+      .hero {
+        padding-top: 4.2rem;
+      }
+
+      .hero-card img {
+        min-height: 250px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#home">
+        <img src="logo_V.png" alt="Vision Logo">
+        <span>VISION MANIT</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Build. Test. Ship. With Vision at MANIT.</h1>
+        <p>
+          Vision is the official technical society of MANIT Bhopal, helping students
+          turn ideas into real engineering projects through events, workshops, and peer collaboration.
+        </p>
+        <a class="cta-btn" href="#about">Explore Vision</a>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <img src="workshop.jpg" alt="Vision workshop session">
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-panel">
+        <h2>About Us</h2>
+        <p>
+          Vision connects curious minds across MANIT through coding culture, hardware exploration, and practical
+          learning. We organize technical sessions, team-based projects, and mentorship-driven events to strengthen
+          problem solving, innovation, and industry-ready skills. Our goal is simple: create a space where builders
+          grow together and technology meets impact.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Vision Technical Society</p>
+          <p class="footer-text">Maulana Azad National Institute of Technology, Bhopal</p>
+        </div>
+        <div>
+          <p class="footer-title">Contact</p>
+          <p class="footer-text">Email: vision@manit.ac.in</p>
+          <p class="footer-text">Phone: +91-00000-00000</p>
+        </div>
+        <div>
+          <p class="footer-title">Social</p>
+          <div class="footer-links">
+            <a href="#" aria-label="Vision Instagram">Instagram</a>
+            <a href="#" aria-label="Vision LinkedIn">LinkedIn</a>
+            <a href="#" aria-label="Vision YouTube">YouTube</a>
+          </div>
+        </div>
+      </div>
+      <p class="copyright">© 2026 Vision MANIT. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
